@@ -1,0 +1,18 @@
+name: Node status test
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dappnode/staker-package-scripts
+          path: staker-package-scripts
+      - name: Run the node status tests
+        run: sh test/node_status_test.sh
+        env:
+          NODE_STATUS_TOOLS: staker-package-scripts/scripts/node_status_tools.sh

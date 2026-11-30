@@ -19,6 +19,11 @@
     "homepage": "https://github.com/dappnode/DAppNodePackage-nethermind-generic#readme"
   },
   "name": "nethermind-xdai.dnp.dappnode.eth",
+  "nodes": {
+    "nethermind": {
+      "network": "gnosis"
+    }
+  },
   "requirements": {
     "minimumDappnodeVersion": "0.3.12",
     "notInstalledPackages": [

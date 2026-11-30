@@ -17,12 +17,15 @@ ENV NETHERMIND_JSONRPCCONFIG_ENABLED=true \
     STAKER_SCRIPTS_URL=https://github.com/dappnode/staker-package-scripts/releases/download/${STAKER_SCRIPTS_VERSION}
 
 ADD ${STAKER_SCRIPTS_URL}/execution_tools.sh /etc/profile.d/
+ADD ${STAKER_SCRIPTS_URL}/node_status_tools.sh /etc/profile.d/
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY node-status.sh /usr/local/bin/node-status
 
-RUN apt-get update && apt-get --yes install curl && \
+RUN apt-get update && apt-get --yes install curl jq && \
     apt-get clean && rm -rf /var/lib/apt/lists/* && \
-    chmod +rx /usr/local/bin/entrypoint.sh /etc/profile.d/execution_tools.sh
+    chmod +rx /usr/local/bin/entrypoint.sh /usr/local/bin/node-status \
+    /etc/profile.d/execution_tools.sh /etc/profile.d/node_status_tools.sh
 
 # This env changes the variant
 # Placed at the end to regenerate the least amount of layers
