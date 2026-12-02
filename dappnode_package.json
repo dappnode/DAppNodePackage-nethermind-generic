@@ -26,7 +26,7 @@
     {
       "arg": "UPSTREAM_VERSION",
       "repo": "NethermindEth/nethermind",
-      "version": "2.2.2"
+      "version": "2.3.0"
     },
     {
       "arg": "STAKER_SCRIPTS_VERSION",
