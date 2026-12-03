@@ -19,5 +19,10 @@
     "homepage": "https://github.com/dappnode/DAppNodePackage-nethermind-generic#readme"
   },
   "name": "nethermind.public.dappnode.eth",
+  "nodes": {
+    "nethermind": {
+      "network": "mainnet"
+    }
+  },
   "version": "1.0.88"
 }
